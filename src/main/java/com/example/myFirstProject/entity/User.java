@@ -13,14 +13,11 @@ import org.springframework.data.mongodb.core.mapping.Document;
 import java.util.ArrayList;
 import java.util.List;
 
-
 @Document(collection = "user")
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
 @Builder
-
-
 public class User {
     @Id
     private ObjectId id;
@@ -31,6 +28,6 @@ public class User {
     private String password;
 
     @DBRef
-    private List<journalEntry> journalentries=new ArrayList<>();
+    private List<journalEntry> journalentries = new ArrayList<>();
     private List<String> roles;
 }

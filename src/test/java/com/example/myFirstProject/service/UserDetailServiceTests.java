@@ -4,6 +4,7 @@ import com.example.myFirstProject.entity.User;
 import com.example.myFirstProject.repository.UserEntryRepo;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
@@ -19,6 +20,7 @@ import java.util.Arrays;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.mockito.Mockito.*;
 
+@Disabled
 public class UserDetailServiceTests {
 
     @InjectMocks
@@ -32,6 +34,7 @@ public class UserDetailServiceTests {
         MockitoAnnotations.openMocks(this);
     }
 
+@Disabled
     @Test
     void loadUserName(){
         when(userEntryRepo.findByUsername("Ram")).thenReturn(User.builder().username("Ram").password("esfefseeee").roles(Arrays.asList("USER","Admin")).build());

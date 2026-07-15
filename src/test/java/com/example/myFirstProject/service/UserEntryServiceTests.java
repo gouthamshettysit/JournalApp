@@ -17,6 +17,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 import static org.junit.jupiter.api.Assertions.*;
 
 @SpringBootTest
+
 public class UserEntryServiceTests {
 
     @Autowired
@@ -39,7 +40,6 @@ public class UserEntryServiceTests {
     @ValueSource( strings=
             {   "ram","sutta","horn"
     })
-
     public void findByUserName(String userName){
         assertEquals(4,2*2);
         assertTrue(!userEntryrepository.findByUsername(userName).getJournalentries().isEmpty());

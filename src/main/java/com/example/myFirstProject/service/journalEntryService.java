@@ -20,7 +20,7 @@ public class journalEntryService {
     private UserEntryService userEntryService;
 
     @Transactional
-    public void save(journalEntry Entry, String userName){
+    public void save(journalEntry Entry, String userName) {
         try {
             User user = userEntryService.findByUser(userName);
             if (user == null) {
@@ -30,22 +30,25 @@ public class journalEntryService {
             journalEntry saved = journalEntryrepository.save(Entry);
             user.getJournalentries().add(saved);
             userEntryService.saveEntry(user);
-        } catch (Exception e){
+        } catch (Exception e) {
             e.printStackTrace();
             throw e;
         }
-
     }
-    public void saveEntry(journalEntry Entry){
+
+    public void saveEntry(journalEntry Entry) {
         journalEntryrepository.save(Entry);
     }
-    public List<journalEntry> getAll(){
-        return  journalEntryrepository.findAll();
+
+    public List<journalEntry> getAll() {
+        return journalEntryrepository.findAll();
     }
-    public Optional<journalEntry> findById(ObjectId id){
+
+    public Optional<journalEntry> findById(ObjectId id) {
         return journalEntryrepository.findById(id);
     }
-    public void deleteById(ObjectId id, String userName){
+
+    public void deleteById(ObjectId id, String userName) {
         User byUser = userEntryService.findByUser(userName);
         byUser.getJournalentries().removeIf(x -> x.getId().equals(id));
         userEntryService.saveEntry(byUser);

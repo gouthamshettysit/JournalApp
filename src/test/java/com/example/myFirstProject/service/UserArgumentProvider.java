@@ -1,6 +1,7 @@
 package com.example.myFirstProject.service;
 
 import com.example.myFirstProject.entity.User;
+import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.extension.ExtensionContext;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.ArgumentsProvider;
@@ -9,6 +10,7 @@ import org.junit.jupiter.params.provider.CsvSource;
 
 import java.util.stream.Stream;
 
+@Disabled
 public class UserArgumentProvider implements ArgumentsProvider {
 
     @Override

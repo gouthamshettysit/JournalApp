@@ -18,21 +18,24 @@ public class UserEntryService {
     @Autowired
     private PasswordEncoder passwordEncoder;
 
-    public void saveEntry(User userEntry){
+    public void saveEntry(User userEntry) {
         userEntryrepository.save(userEntry);
     }
-    public boolean save(User userEntry){
-            userEntry.setPassword(passwordEncoder.encode(userEntry.getPassword()));
-            userEntry.setRoles(Arrays.asList("User"));
-            userEntryrepository.save(userEntry);
-            return true;
-    }
-    public void saveAdmin(User userEntry){
+
+    public boolean save(User userEntry) {
         userEntry.setPassword(passwordEncoder.encode(userEntry.getPassword()));
-        userEntry.setRoles(Arrays.asList("User","Admin"));
+        userEntry.setRoles(Arrays.asList("User"));
+        userEntryrepository.save(userEntry);
+        return true;
+    }
+
+    public void saveAdmin(User userEntry) {
+        userEntry.setPassword(passwordEncoder.encode(userEntry.getPassword()));
+        userEntry.setRoles(Arrays.asList("User", "Admin"));
         userEntryrepository.save(userEntry);
     }
-    public User updateUser(User existingUser, User updatedUser){
+
+    public User updateUser(User existingUser, User updatedUser) {
         if (updatedUser.getUsername() != null && !updatedUser.getUsername().isBlank()) {
             existingUser.setUsername(updatedUser.getUsername());
         }
@@ -41,20 +44,24 @@ public class UserEntryService {
         }
         return userEntryrepository.save(existingUser);
     }
-    public List<User> getAll(){
-        return  userEntryrepository.findAll();
-    }
-    public Optional<User> findById(ObjectId id){
-        return userEntryrepository.findById(id);
-    }
-    public void deleteById(ObjectId id){
-        userEntryrepository.deleteById(id);
-    }
-    public User findByUser(String username){
-        return userEntryrepository.findByUsername(username);
-    }
-    public void deleteByName(String user){
-        userEntryrepository.deleteByUsername(user);
+
+    public List<User> getAll() {
+        return userEntryrepository.findAll();
     }
 
+    public Optional<User> findById(ObjectId id) {
+        return userEntryrepository.findById(id);
+    }
+
+    public void deleteById(ObjectId id) {
+        userEntryrepository.deleteById(id);
+    }
+
+    public User findByUser(String username) {
+        return userEntryrepository.findByUsername(username);
+    }
+
+    public void deleteByName(String user) {
+        userEntryrepository.deleteByUsername(user);
+    }
 }
